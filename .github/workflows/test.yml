@@ -1,0 +1,20 @@
+name: test
+
+on: [push]
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    container:
+      image: ros:humble-ros-base
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: copy files
+        run: |
+          mkdir -p /root/ros2_ws/src/mypkg
+          cp -r * /root/ros2_ws/src/mypkg
+      - name: build & test
+        run: |
+          source /opt/ros/humble/setup.bash
+          bash -e /root/ros2_ws/src/mypkg/test/test.bash /root
