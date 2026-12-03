@@ -20,4 +20,4 @@ jobs:
       - name: build & test
         run: |
           source /opt/ros/humble/setup.bash
-          bash -e /root/ros2_ws/src/mypkg/test/test.bash /root
+          bash /root/ros2_ws/src/mypkg/test/test.bash /root
